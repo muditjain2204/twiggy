@@ -602,7 +602,7 @@ export default function TwiggyApp() {
                         : "";
 
   return (
-    <div className="flex min-h-dvh flex-col bg-[#faf8f5]">
+    <div className="flex h-dvh flex-col overflow-hidden bg-[#faf8f5]">
       <Header
         city={profile?.city ?? "Bengaluru"}
         email={email}
@@ -632,7 +632,7 @@ export default function TwiggyApp() {
       />
 
       {/* Main Responsive Layout */}
-      <main className="mx-auto grid w-full max-w-[1460px] flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] gap-5 sm:w-[94%] sm:py-4 lg:h-[calc(100dvh-77px)] lg:max-h-[1080px] lg:min-h-[580px] lg:grid-cols-[minmax(0,1fr)_clamp(320px,26vw,388px)] lg:overflow-hidden lg:gap-6 lg:py-5">
+      <main className="mx-auto grid min-h-0 w-full max-w-[1460px] flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] gap-4 overflow-hidden sm:w-[94%] sm:py-3 lg:max-h-[1080px] lg:grid-cols-[minmax(0,1fr)_clamp(312px,25vw,380px)] lg:gap-5 lg:py-4">
         <ChatPanel
           messages={messages}
           status={status}
@@ -666,8 +666,8 @@ export default function TwiggyApp() {
           <aside
             className={
               cartOpen
-                ? "animate-drawer-in flex h-full w-full max-w-[400px] flex-col gap-4 overflow-y-auto bg-[#faf8f5] p-3.5 shadow-2xl lg:h-auto lg:w-full lg:max-w-none lg:animate-none lg:gap-5 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none"
-                : "flex min-h-0 flex-1 flex-col gap-5"
+                ? "animate-drawer-in flex h-full w-full max-w-[400px] flex-col gap-3.5 overflow-y-auto bg-[#faf8f5] p-3.5 shadow-2xl lg:h-full lg:w-full lg:max-w-none lg:animate-none lg:gap-3.5 lg:overflow-hidden lg:bg-transparent lg:p-0 lg:shadow-none"
+                : "flex h-full min-h-0 flex-1 flex-col gap-3.5"
             }
           >
             <CartPanel
@@ -805,7 +805,7 @@ export default function TwiggyApp() {
               if (!token) return;
               try {
                 const inv = await clientApi.createGroup(token);
-                setInviteLink(`${window.location.origin}/#group=${inv.key}`);
+                setInviteLink(`${window.location.origin}/order#group=${inv.key}`);
               } catch (e) {
                 setModalError(
                   e instanceof Error ? e.message : "Failed to create invite",

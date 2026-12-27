@@ -1,11 +1,23 @@
 import { test, expect } from "@playwright/test";
 
-test.beforeEach(async ({ page }) => {
+test("landing page exposes only the Order food CTA and navigates to /order", async ({
+  page,
+}) => {
   await page.goto("/");
+  await page.getByRole("link", { name: "Order food" }).click();
+  await expect(page).toHaveURL(/\/order$/);
   await expect(page.locator("#status")).toHaveText("Online", {
     timeout: 15_000,
   });
 });
+
+test.describe("ordering workspace", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto("/order");
+    await expect(page.locator("#status")).toHaveText("Online", {
+      timeout: 15_000,
+    });
+  });
 
 test("desktop meal, trace, checkout, pushed tracking and cancellation", async ({
   page,
@@ -95,4 +107,5 @@ test("shared cart contribution updates the host over SSE", async ({
   await expect(page.locator("#count")).toHaveText("1", { timeout: 15_000 });
   await expect(friend.locator("#count")).toHaveText("0");
   await friend.close();
+});
 });

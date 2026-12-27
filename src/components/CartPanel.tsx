@@ -42,7 +42,7 @@ export function CartPanel({
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[22px] border border-[#ece7e1] bg-white shadow-[0_3px_9px_rgba(83,49,9,0.02),0_1px_2px_rgba(83,49,9,0.015)]">
       {/* Header */}
-      <div className="flex min-h-[64px] shrink-0 items-center gap-2.5 border-b border-[#f0ece8] px-5">
+      <div className="flex min-h-[54px] shrink-0 items-center gap-2.5 border-b border-[#f0ece8] px-5">
         <ShoppingBag className="h-[20px] w-[20px] text-[#272421]" />
         <h2 className="font-display text-[19px] font-bold tracking-tight">
           Your cart
@@ -84,11 +84,11 @@ export function CartPanel({
       {/* Body */}
       <div id="cart" className="flex min-h-0 flex-1 flex-col overflow-hidden">
         {!cart || count === 0 ? (
-          <div className="m-auto flex flex-col items-center px-6 py-8 text-center">
+          <div className="m-auto flex flex-col items-center px-6 py-4 text-center">
             <img
               src="/bag.webp"
               alt=""
-              className="mb-3 w-[135px] max-w-[60%] object-contain"
+              className="mb-2.5 w-[clamp(84px,13vh,126px)] max-w-[55%] object-contain"
             />
             <h3 className="font-display text-[18px] font-bold tracking-tight text-[#272421]">
               Your cart is empty

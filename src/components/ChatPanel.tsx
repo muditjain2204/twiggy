@@ -87,7 +87,7 @@ export function ChatPanel({
   return (
     <section className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-white sm:rounded-[23px] sm:border sm:border-[#ece7e1] sm:shadow-[0_3px_9px_rgba(83,49,9,0.02),0_1px_2px_rgba(83,49,9,0.015)]">
       {/* Chat header */}
-      <div className="flex min-h-[58px] shrink-0 items-center gap-2.5 border-b border-[#f0ece8] px-4 sm:min-h-[68px] sm:px-6">
+      <div className="flex min-h-[54px] shrink-0 items-center gap-2.5 border-b border-[#f0ece8] px-4 sm:min-h-[58px] sm:px-6">
         <div className="grid h-8 w-8 place-items-center rounded-xl bg-[#fff0e6] text-[#fa581b] sm:h-9 sm:w-9">
           <Sparkles className="h-[19px] w-[19px] fill-[#ff631e]" />
         </div>
@@ -148,7 +148,7 @@ export function ChatPanel({
         {messages.length === 0 ? (
           <div
             id="welcome"
-            className="m-auto w-full px-4 py-5 text-center sm:px-8 sm:py-6"
+            className="m-auto w-full px-4 py-3 text-center sm:px-8 sm:py-3"
             style={{
               background:
                 "radial-gradient(ellipse closest-side at 50% 34%, #fff6ee99, transparent)",
@@ -157,36 +157,36 @@ export function ChatPanel({
             <img
               src="/genie.webp"
               alt="Genie the robot chef"
-              className="mx-auto mb-2.5 block w-[124px] mix-blend-multiply sm:mb-3 sm:w-[148px] lg:w-[158px]"
+              className="mx-auto mb-1.5 block w-[clamp(96px,14vh,148px)] mix-blend-multiply sm:mb-2"
             />
-            <h1 className="font-display text-[28px] leading-[1.1] font-bold tracking-[-0.028em] text-[#272421] sm:text-[38px] lg:text-[44px]">
+            <h1 className="font-display text-[clamp(26px,3.6vw,42px)] leading-[1.08] font-bold tracking-[-0.028em] text-[#272421]">
               What are you{" "}
               <em className="not-italic text-[#fa581b]">craving?</em>
             </h1>
-            <p className="mx-auto mt-2 max-w-md text-[14px] leading-relaxed text-[#76716d] sm:text-[15.5px]">
+            <p className="mx-auto mt-1.5 max-w-md text-[13.5px] leading-snug text-[#76716d] sm:text-[15px]">
               Tell me what you’re in the mood for, in English or Hinglish, or
               try one of these.
             </p>
 
             {/* Hero suggestion cards */}
-            <div className="mx-auto mt-5 grid w-full max-w-[680px] grid-cols-3 gap-2.5 sm:mt-6 sm:gap-4">
+            <div className="mx-auto mt-4 grid w-full max-w-[660px] grid-cols-3 gap-2.5 sm:mt-4 sm:gap-3.5">
               {HERO_CARDS.map((card) => (
                 <button
                   key={card.title}
                   type="button"
                   onClick={() => onSend(card.query)}
-                  className="group flex flex-col overflow-hidden rounded-[14px] border border-[#ece7e1] bg-white text-left shadow-[0_4px_12px_rgba(57,35,6,0.04)] transition duration-200 hover:-translate-y-1 hover:border-[#ffba96] hover:shadow-[0_8px_24px_rgba(57,35,6,0.09)] active:scale-[0.98] sm:rounded-[17px]"
+                  className="group flex flex-col overflow-hidden rounded-[14px] border border-[#ece7e1] bg-white text-left shadow-[0_4px_12px_rgba(57,35,6,0.04)] transition duration-200 hover:-translate-y-0.5 hover:border-[#ffba96] hover:shadow-[0_8px_22px_rgba(57,35,6,0.09)] active:scale-[0.98] sm:rounded-[16px]"
                 >
                   <span
-                    className="hero-food-sprite block h-[80px] w-full sm:h-[108px] lg:h-[118px]"
+                    className="hero-food-sprite block h-[clamp(74px,12.5vh,112px)] w-full"
                     style={{ backgroundPosition: card.bgPosition }}
                   />
-                  <div className="flex w-full flex-1 items-center justify-center gap-1 px-1.5 py-2 sm:justify-between sm:px-3.5 sm:py-2.5">
+                  <div className="flex w-full flex-1 items-center justify-center gap-1 px-1.5 py-2 sm:justify-between sm:px-3 sm:py-2">
                     <div className="min-w-0 text-center sm:text-left">
-                      <strong className="block text-[11.5px] leading-tight font-bold tracking-tight text-[#272421] sm:truncate sm:text-[15px]">
+                      <strong className="block text-[11.5px] leading-tight font-bold tracking-tight text-[#272421] sm:truncate sm:text-[14.5px]">
                         {card.title}
                       </strong>
-                      <span className="hidden truncate text-[11.5px] text-[#76716d] sm:block">
+                      <span className="hidden truncate text-[11px] text-[#76716d] sm:block">
                         {card.subtitle}
                       </span>
                     </div>
@@ -197,7 +197,7 @@ export function ChatPanel({
             </div>
 
             {/* Quick prompt chips + mobile browse shortcut */}
-            <div className="mx-auto mt-3.5 flex max-w-[680px] flex-wrap items-center justify-center gap-2 sm:mt-4">
+            <div className="mx-auto mt-3 flex max-w-[660px] flex-wrap items-center justify-center gap-1.5 sm:mt-3.5 sm:gap-2">
               {QUICK_PROMPTS.map((chip) => (
                 <button
                   key={chip.label}
@@ -248,11 +248,11 @@ export function ChatPanel({
       ) : null}
 
       {/* Composer Footer */}
-      <footer className="shrink-0 bg-white px-3 pt-2 pb-[max(12px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-4">
+      <footer className="shrink-0 bg-white px-3 pt-1.5 pb-[max(10px,env(safe-area-inset-bottom))] sm:px-6 sm:pb-3">
         <form
           id="composer"
           onSubmit={handleSubmit}
-          className="mx-auto flex max-w-[820px] items-end gap-2 rounded-[18px] border-[1.5px] border-[#e3dcd5] bg-white px-3.5 py-2 shadow-[0_4px_15px_rgba(69,41,8,0.04)] transition focus-within:border-[#ffa076] focus-within:shadow-[0_0_0_3px_#fff3ec] sm:rounded-[20px] sm:px-4 sm:py-2.5"
+          className="mx-auto flex max-w-[820px] items-end gap-2 rounded-[18px] border-[1.5px] border-[#e3dcd5] bg-white px-3.5 py-1.5 shadow-[0_4px_15px_rgba(69,41,8,0.04)] transition focus-within:border-[#ffa076] focus-within:shadow-[0_0_0_3px_#fff3ec] sm:rounded-[20px] sm:px-4 sm:py-2"
         >
           <textarea
             ref={textareaRef}
@@ -298,7 +298,7 @@ export function ChatPanel({
           </button>
         </form>
 
-        <div className="mt-2.5 flex items-center justify-center gap-1.5 text-[12px] text-[#85807c] sm:text-[12.5px]">
+        <div className="mt-1.5 flex items-center justify-center gap-1.5 text-[11.5px] text-[#85807c] sm:text-[12px]">
           <ShieldCheck className="h-3.5 w-3.5 text-[#28b66b]" />
           <span>Genie always asks before placing an order</span>
         </div>

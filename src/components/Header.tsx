@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ChevronDown,
   MapPin,
@@ -36,17 +37,21 @@ export function Header({
   const initials = email ? email.slice(0, 2).toUpperCase() : null;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#ece7e1] bg-white/95 backdrop-blur-md">
-      <nav className="mx-auto flex h-[62px] w-full max-w-[1460px] items-center gap-1 px-2.5 sm:h-[70px] sm:w-[94%] sm:gap-3 sm:px-0 lg:h-[76px] lg:gap-5">
+    <header className="sticky top-0 z-30 shrink-0 border-b border-[#ece7e1] bg-white/95 backdrop-blur-md">
+      <nav className="mx-auto flex h-[58px] w-full max-w-[1460px] items-center gap-1 px-2.5 sm:h-[62px] sm:w-[94%] sm:gap-3 sm:px-0 lg:h-[64px] lg:gap-5">
         {/* Brand */}
-        <div className="font-display flex shrink-0 items-center gap-1 text-[21px] font-extrabold tracking-[-1.2px] text-[#211e1b] sm:gap-2 sm:text-[31px] sm:tracking-[-1.4px] lg:text-[34px]">
+        <Link
+          href="/"
+          className="font-display flex shrink-0 items-center gap-1 text-[21px] font-extrabold tracking-[-1.2px] text-[#211e1b] transition hover:opacity-85 sm:gap-2 sm:text-[31px] sm:tracking-[-1.4px] lg:text-[34px]"
+          title="Back to home"
+        >
           <img
             src="/logo.svg"
             alt=""
             className="h-6 w-6 sm:h-9 sm:w-9 lg:h-10 lg:w-10"
           />
           <span>twiggy</span>
-        </div>
+        </Link>
 
         <span className="hidden h-6 border-l border-[#e7e2db] sm:inline-block" />
 

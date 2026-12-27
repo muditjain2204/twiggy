@@ -135,13 +135,42 @@ h3,
   outline-offset: 2px;
 }
 
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4s ease-in-out infinite;
+}
+
+@keyframes track-dash {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
+.animate-track-dash {
+  animation: track-dash 1.6s linear infinite;
+}
+
 /* Accessible reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-msg-in,
   .animate-modal-in,
   .animate-drawer-in,
   .animate-sheet-up,
-  .animate-mic-pulse {
+  .animate-mic-pulse,
+  .animate-gentle-float,
+  .animate-track-dash {
     animation: none !important;
   }
 }
