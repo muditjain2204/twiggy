@@ -6,4 +6,8 @@ test-results/
 playwright-report/
 
 .vercel/
+.next/
+out/
 dist/
+next-env.d.ts
+tsconfig.tsbuildinfo

@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --color-orange: #fa581b;
+  --color-orange-hover: #e2490b;
+  --color-tangerine: #ff631e;
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-line: #ece7e1;
+  --color-muted: #76716d;
+  --color-ink: #272421;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background-color: #faf8f5;
+  color: #272421;
+  font-family: var(--font-dm-sans), "DM Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-bricolage), "Bricolage Grotesque", Arial, sans-serif;
+}
+
+/* Custom thin scrollbars */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #dfd8cf transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: #dfd8cf;
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(250, 88, 27, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(250, 88, 27, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 88, 27, 0);
+  }
+}
+
+.animate-msg-in {
+  animation: msg-in 0.22s ease-out both;
+}
+
+.animate-modal-in {
+  animation: modal-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawer-in 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-mic-pulse {
+  animation: pulse-ring 1.4s infinite;
+}
+
+/* Food sprite for the 3 hero cards */
+.hero-food-sprite {
+  background-image: url("/food.webp");
+  background-size: 300% auto;
+  background-repeat: no-repeat;
+}
+
+/* Crisp focus outlines */
+:focus-visible {
+  outline: 2.5px solid #ffb180;
+  outline-offset: 2px;
+}
+
+/* Accessible reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-msg-in,
+  .animate-modal-in,
+  .animate-drawer-in,
+  .animate-sheet-up,
+  .animate-mic-pulse {
+    animation: none !important;
+  }
+}
