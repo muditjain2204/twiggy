@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#fffaf5" />
+    <title>Twiggy • Chat with Genie</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/icons.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="logo"><img src="logo.svg" alt="" />twiggy</div>
+        <span class="divider"></span>
+        <button id="location" data-action="prefs">
+          <i data-lucide="map-pin"></i><span id="city">Bengaluru</span
+          ><i data-lucide="chevron-down"></i>
+        </button>
+        <div class="spacer"></div>
+        <button data-action="group" class="navbtn" aria-label="Group order">
+          <i data-lucide="users-round"></i><span>Group order</span>
+        </button>
+        <button data-action="orders" class="navbtn" aria-label="My orders">
+          <i data-lucide="receipt-text"></i><span>My orders</span>
+        </button>
+        <button data-action="cart" id="cartBtn" aria-label="Your cart">
+          <i data-lucide="shopping-bag"></i><b id="countTop">0</b>
+        </button>
+        <span class="divider right"></span>
+        <button data-action="account" id="account" aria-label="Account">
+          <span id="avatar"><i data-lucide="user-round"></i></span
+          ><i data-lucide="chevron-down"></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="chat card">
+        <div class="bar">
+          <div class="mark"><i data-lucide="sparkles"></i></div>
+          <h2>Genie</h2>
+          <span class="status" id="status">Connecting</span>
+          <div class="spacer"></div>
+          <button
+            data-action="sound"
+            title="Read replies aloud"
+            aria-label="Read replies aloud"
+            id="audio"
+          >
+            <i data-lucide="volume-x"></i>
+          </button>
+          <button class="outline" data-action="new">
+            <i data-lucide="plus"></i>New chat
+          </button>
+        </div>
+        <div id="feed">
+          <div id="welcome">
+            <img class="bot" src="/genie.webp" alt="Genie the robot chef" />
+            <h1>What are you <em>craving?</em></h1>
+            <p>Tell me what you’re in the mood for, or try one of these.</p>
+            <div class="suggestions">
+              <button data-ask="Order something spicy under ₹300 in 30 minutes">
+                <span></span
+                ><strong
+                  >Something spicy<i data-lucide="arrow-up-right"></i
+                ></strong>
+              </button>
+              <button data-ask="Get me a meal under ₹300">
+                <span></span
+                ><strong>Under ₹300<i data-lucide="arrow-up-right"></i></strong>
+              </button>
+              <button data-ask="Get me a dessert under ₹150">
+                <span></span
+                ><strong
+                  >Sweet treats<i data-lucide="arrow-up-right"></i
+                ></strong>
+              </button>
+            </div>
+          </div>
+          <div id="conversation" aria-live="polite"></div>
+        </div>
+        <footer>
+          <form id="composer">
+            <textarea
+              aria-label="Message Genie"
+              placeholder="Tell Genie what you’d like..."
+              rows="1"
+              maxlength="750"
+              required
+            ></textarea>
+            <button
+              type="button"
+              id="mic"
+              data-action="mic"
+              aria-label="Voice input"
+              title="Voice input"
+            >
+              <i data-lucide="mic"></i>
+            </button>
+            <button class="primary" id="send" aria-label="Send message">
+              <i data-lucide="arrow-up"></i>
+            </button>
+          </form>
+          <div class="note">
+            <i data-lucide="shield-check"></i>Genie always asks before placing
+            an order
+          </div>
+        </footer>
+      </section>
+      <aside id="side">
+        <section class="cart card">
+          <div class="bar">
+            <i data-lucide="shopping-bag"></i>
+            <h2>Your cart</h2>
+            <b class="counter" id="count">0</b>
+            <div class="spacer"></div>
+            <button
+              class="closeSide"
+              data-action="closeSide"
+              aria-label="Close cart"
+            >
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+          <div id="cart"></div>
+        </section>
+        <section class="card prefs">
+          <div class="bar">
+            <i data-lucide="sliders-horizontal"></i>
+            <h2>Preferences</h2>
+            <div class="spacer"></div>
+            <button data-action="prefs" class="orange">
+              <i data-lucide="pencil"></i>Edit
+            </button>
+          </div>
+          <div id="prefs"></div>
+        </section>
+      </aside>
+    </main>
+    <dialog>
+      <div class="bar">
+        <h2 id="title"></h2>
+        <div class="spacer"></div>
+        <button data-action="close" aria-label="Close">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="modal"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>

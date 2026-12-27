@@ -1,0 +1,8 @@
+node_modules
+.git
+*.sqlite*
+.env*
+test-results
+tests
+playwright.config.js
+playwright-report
