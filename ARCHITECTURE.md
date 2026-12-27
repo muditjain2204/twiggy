@@ -2,6 +2,8 @@
 
 Vercel serves the static web app and routes the commerce API, chat and MCP endpoint to a Node.js 24 function. Each layer can be tested independently. The critical boundary is the commerce transaction.
 
+![Twiggy Genie — Safe Ordering Architecture](docs/architecture.jpg)
+
 ```mermaid
 flowchart LR
   Browser[Genie web chat] -->|POST chat| Agent[Dialogue controller]
