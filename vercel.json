@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
+  "outputDirectory": ".next",
   "functions": {
     "src/app/api/chat/route.ts": { "maxDuration": 60, "includeFiles": "data/*.json" },
     "src/app/api/events/route.ts": { "maxDuration": 60, "includeFiles": "data/*.json" },
